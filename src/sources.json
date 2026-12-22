@@ -1,0 +1,134 @@
+{
+  "day": [
+    "Barber 等（2014）· 台灣當沖交易者的績效差異",
+    "https://www.sciencedirect.com/science/article/pii/S1386418113000190"
+  ],
+  "allocation": [
+    "Investor.gov · 資產配置、分散與再平衡",
+    "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset"
+  ],
+  "mind": [
+    "Kahneman · 諾貝爾獎講座",
+    "https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14"
+  ],
+  "bond": [
+    "FINRA · 存續期間與利率風險",
+    "https://syndication.finra.org/content/duration-what-interest-rate-hike-could-do-your-bond-portfolio"
+  ],
+  "order": [
+    "Investor.gov · 委託單類型",
+    "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+  ],
+  "fx": [
+    "CFTC · 場外外匯的成本與風險",
+    "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CustomerAdvisory_MustKnowForex.html"
+  ],
+  "curve": [
+    "CME · 正價差與逆價差",
+    "https://www.cmegroup.com/education/courses/introduction-to-base-metals/what-is-contango-and-backwardation"
+  ],
+  "farm": [
+    "CME · 穀物基差",
+    "https://www.cmegroup.com/education/courses/introduction-to-agriculture/grains-oilseeds/learn-about-basis-grains"
+  ],
+  "gold": [
+    "CME · 貴金屬交易管道",
+    "https://www.cmegroup.com/education/courses/introduction-to-precious-metals/how-and-where-precious-metals-are-traded"
+  ],
+  "call": [
+    "OIC · 買進買權",
+    "https://www.optionseducation.org/strategies/all-strategies/long-call"
+  ],
+  "coin": [
+    "CFTC · 虛擬貨幣交易風險",
+    "https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/understand_risks_of_virtual_currency.html"
+  ],
+  "etf": [
+    "臺灣證券交易所 · ETF 總覽",
+    "https://www.twse.com.tw/zh/products/securities/etf/overview/introduction.html"
+  ],
+  "passive": [
+    "Sharpe · 主動管理的算術",
+    "https://www-leland.stanford.edu/~wfsharpe/art/active/active.htm"
+  ],
+  "tw": [
+    "臺灣證券交易所 · 交易制度",
+    "https://www.twse.com.tw/zh/products/system/trading.html"
+  ],
+  "txo": [
+    "臺灣期貨交易所 · 臺指選擇權規格",
+    "https://www.taifex.com.tw/cht/2/tXO?menuid1=12"
+  ],
+  "warrant": [
+    "臺灣證券交易所 · 權證風險",
+    "https://academy.twse.com.tw/article/2c9680828c67f1cc018c67f9d1bb0007"
+  ],
+  "lever": [
+    "FINRA · 槓桿與反向 ETF",
+    "https://www.finra.org/sites/default/files/NoticeDocument/p118952.pdf#page=2"
+  ],
+  "margin": [
+    "CME · 期貨保證金",
+    "https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed"
+  ],
+  "short": [
+    "Investor.gov · 放空機制",
+    "https://www.investor.gov/introduction-investing/investing-basics/glossary/short-sales"
+  ],
+  "cfd": [
+    "FCA · 差價合約費用",
+    "https://www.fca.org.uk/publications/multi-firm-reviews/contracts-difference-providers-provision-price-and-value"
+  ],
+  "swap": [
+    "BIS · 遠期與交換",
+    "https://data.bis.org/help/glossary?item=Forwards+and+swaps"
+  ],
+  "metal": [
+    "CME · 銅期貨概覽",
+    "https://www.cmegroup.com/education/lessons/copper-product-overview"
+  ],
+  "funding": [
+    "Coinbase · 資金費率範例",
+    "https://help.coinbase.com/en/derivatives/perpetual-style-futures/funding-rate"
+  ],
+  "bias": [
+    "Odean（1998）· 處分效果",
+    "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposit.pdf#page=1"
+  ],
+  "tx": [
+    "臺灣期貨交易所 · 微型臺指期貨與乘數對照",
+    "https://activity.taifex.com.tw/file/taifex/event/cht/TMF_future/file/%E5%BE%AE%E8%87%BA%E6%9C%9FQA_%E4%B8%AD%E6%96%87%E7%89%88.pdf"
+  ],
+  "jp": [
+    "JPX · 東證交易單位",
+    "https://www.jpx.co.jp/english/equities/trading/domestic/03.html"
+  ],
+  "hk": [
+    "HKEX · 證券交易機制",
+    "https://www.hkex.com.hk/Services/Trading/Securities/Overview/Trading-Mechanism?sc_lang=en"
+  ],
+  "us": [
+    "Investor.gov · 美股延長交易時段",
+    "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/extended-hours-trading-investor-bulletin"
+  ],
+  "coupon": [
+    "FINRA · 債券機制",
+    "https://syndication.finra.org/content/just-factsbond-facts"
+  ],
+  "greeks": [
+    "OIC · 認識選擇權希臘字母",
+    "https://www.optionseducation.org/advancedconcepts/understanding-options-greeks"
+  ],
+  "marginTW": [
+    "臺灣期貨交易所 · 期貨名詞",
+    "https://www.taifex.com.tw/cht/9/properNoun"
+  ],
+  "history": [
+    "臺灣證券交易所 · 加權指數歷史資料",
+    "https://www.twse.com.tw/zh/indices/taiex/mi-5min-hist.html"
+  ],
+  "fund": [
+    "Investor.gov · 指數基金",
+    "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-26"
+  ]
+}

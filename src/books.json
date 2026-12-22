@@ -1,0 +1,947 @@
+[
+  {
+    "id": "0",
+    "title": "3天搞懂ETF投資",
+    "author": "梁亦鴻",
+    "guide": "從原型、槓桿與反向 ETF 的差別開始。指數先漲再跌回原點時，逐日重設的產品會回到哪裡？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "1",
+    "title": "3天搞懂技術分析",
+    "author": "梁亦鴻",
+    "guide": "從開高低收還原第一根 K 棒，再遮住隔日走勢。你能從四個價格確定最高價和最低價的先後嗎？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "2",
+    "title": "3天搞懂權證買賣",
+    "author": "梁亦鴻",
+    "guide": "把兩檔履約價相同、行使比例不同的權證換成相同標的數量，再比較權利金。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "3",
+    "title": "3天搞懂財經資訊",
+    "author": "",
+    "guide": "找一則公布經濟數字的新聞，拆成統計期間、發布日期、預期和修正值。哪些資訊在交易當下已知？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "4",
+    "title": "影響世界經濟的關鍵大事",
+    "author": "宮崎正勝",
+    "guide": "把一場能源衝擊按供給、物價、企業成本及政策反應排成時間線，標出每一步的時差。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "7",
+    "title": "圖解最高勝率手機當沖",
+    "author": "劉家誠",
+    "guide": "同一個短線訊號分別用市價與限價重播。計入未成交的委託後，比較實際能執行的筆數。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "8",
+    "title": "一個投機者的告白",
+    "author": "安德烈・科斯托蘭尼",
+    "guide": "把市場故事拆成資金、心理與時間三項。若價格先逆向走一年，原本的主張如何被檢驗？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "9",
+    "title": "一個投機者的告白實戰書",
+    "author": "安納金",
+    "guide": "對讀原著和實戰詮釋，將「市場心理」改寫成可觀察的變數，再找一個不符合的例子。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "10",
+    "title": "一口氣搞懂原物料商品",
+    "author": "Caroline Bain",
+    "guide": "第二部比較黃金和銅，第三部讀原油，再用農產品的季節性對照。儲存和交割地如何改變月差？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "11",
+    "title": "一如既往",
+    "author": "Morgan Housel",
+    "guide": "把行情中的驚奇分成事件本身與人群反應。哪一項較能事先納入情境分析？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "12",
+    "title": "一次讀懂經濟學經典",
+    "author": "Tom Butler-Bowdon",
+    "guide": "同一次景氣衰退，試用需求不足和供給限制各寫一套解釋，再找能區分兩者的資料。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "13",
+    "title": "一看就懂的股市漲停密碼全圖解",
+    "author": "林軒",
+    "guide": "畫面上的漲停價不代表一定能成交。檢查排隊順序與隔日跳空，找出圖例省略的風險。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "14",
+    "title": "交易員的靈魂．故事版",
+    "author": "黃國華",
+    "guide": "挑一段交易情節，先遮住結果，再評估角色在當下是否依照自己的決策規則行動。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "15",
+    "title": "債務危機",
+    "author": "Ray Dalio",
+    "guide": "把借款人、銀行與央行列成三欄。降息時誰的借款成本先改變，誰依然承擔再融資風險？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "16",
+    "title": "全球經濟18年大循環",
+    "author": "Akhil Patel",
+    "guide": "把週期長度視為待驗證假設。改動起點兩年，檢查原先的高低點判定是否仍一致。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "18",
+    "title": "原則",
+    "author": "Ray Dalio",
+    "guide": "把一段判斷改寫成「如果、那麼、除非」三句，找出無法由另一個人重複執行的部分。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "19",
+    "title": "反脆弱",
+    "author": "Nassim Nicholas Taleb",
+    "guide": "比較固定小額支出和偶發巨大損失兩條損益路徑。平均值之外，哪一種結果最可能讓研究中斷？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "20",
+    "title": "台指當沖交易秘訣",
+    "author": "李堯勳",
+    "guide": "將日內訊號換成點數，再乘上不同期貨契約的每點金額。比較滑價兩點占預期價差的比例。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "21",
+    "title": "圖解總體經濟學",
+    "author": "茂木喜久雄",
+    "guide": "把政策利率、長期殖利率與企業融資成本畫成三條線，說明它們何時可能往不同方向變動。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "22",
+    "title": "外匯交易介紹",
+    "author": "",
+    "guide": "先辨識基準貨幣與報價貨幣，再把 EUR/USD 倒過來報價。原本的升值會如何呈現？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "23",
+    "title": "外匯短線交易的24堂精品課",
+    "author": "",
+    "guide": "比較倫敦與紐約時段的假設報價。把點差加倍，測量原本的短線價差還剩多少。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "24",
+    "title": "外匯交易聖經",
+    "author": "",
+    "guide": "把方向預測和持有成本分開記錄，分別計算日內平倉與跨日持有的影響。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "25",
+    "title": "外匯交易實戰全典",
+    "author": "李漢軍",
+    "guide": "上篇第 2、3 章將各國貨幣與匯率理論放在一起讀。比較購買力平價與利率平價所回答的問題。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "26",
+    "title": "外匯交易的10堂必修課",
+    "author": "合輯",
+    "guide": "合輯的系統評估與部位規模章節適合一起看。固定進出場，改變每次承擔的風險，回撤如何改變？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "27",
+    "title": "多空操作秘笈",
+    "author": "Stan Weinstein",
+    "guide": "把價格、均線方向和量能拆開記錄。價格暫時跌破均線時，原來的階段判斷是否也會改變？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "28",
+    "title": "大腦喜歡這樣花錢，那樣理財",
+    "author": "Claudia Hammond",
+    "guide": "將相同年費改寫為每日金額和十年總額，記錄自己對成本的感受是否跟著改變。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "29",
+    "title": "如何活用行為經濟學",
+    "author": "大竹文雄",
+    "guide": "設計兩種預設選項，一種每天檢查，一種季度檢查。哪種設計會增加交易次數？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "30",
+    "title": "實戰外匯投資",
+    "author": "馬少平",
+    "guide": "用相同匯率起點分別估算升值、持平與貶值的損益，辨認利差收益何時被匯損抵銷。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "32",
+    "title": "小島經濟學",
+    "author": "Peter Schiff、Andrew Schiff",
+    "guide": "把故事中的儲蓄、資本財和消費換成存貨與生產資料，追蹤供需限制如何改變。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "33",
+    "title": "巨人思維",
+    "author": "巨人傑",
+    "guide": "閱讀個人經驗時，同時記下資金規模、交易頻率與市場背景，找出難以直接複製的條件。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "35",
+    "title": "從統計看經濟",
+    "author": "宮路秀作",
+    "guide": "比較出口額與出口量，先拆出價格和匯率變動，再判斷終端需求是否真的增加。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "36",
+    "title": "投機者的撲克",
+    "author": "扁蟲魚",
+    "guide": "比較一次正期望值的虧損與一次違反規則的獲利。先為過程評分，再揭曉結果。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "37",
+    "title": "投資最重要的事",
+    "author": "Howard Marks",
+    "guide": "第 1 章的第二層思考可用於財報解讀。企業獲利改善時，市場先前已經期待多少成長？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "38",
+    "title": "投資金律",
+    "author": "William Bernstein",
+    "guide": "分別畫出兩項資產在平常與壓力期的相關性。相同權重在兩個時期能分散多少風險？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "39",
+    "title": "持續買進",
+    "author": "Nick Maggiulli",
+    "guide": "分開比較每月新收入和手上已有一筆現金的情境，避免把兩種投入問題混在一起。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "40",
+    "title": "挑出穩賺股的100獲利公式",
+    "author": "遠藤洋",
+    "guide": "用同一個成長率搭配不同的估值倍數，再加入一家失敗企業，檢查案例選樣偏差。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "41",
+    "title": "搞懂金融的第一本書",
+    "author": "文唏",
+    "guide": "追蹤一筆資金從存款、企業貸款到證券融資的路徑，標明各環節由誰承擔違約風險。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "42",
+    "title": "散戶聖經",
+    "author": "今周刊",
+    "guide": "從散戶案例中列出交易理由、持有成本和退場條件，檢查其中哪一個最常被省略。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "43",
+    "title": "新金融怪傑",
+    "author": "Jack Schwager",
+    "guide": "從外匯訪談讀到期貨與基金管理人。比較不同受訪者如何定義錯誤，以及何時願意承認錯誤。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "44",
+    "title": "日本股神教你怎麼買都能賺的股市密技",
+    "author": "相場師朗",
+    "guide": "把圖上的均線方向、相對位置和轉折拆成三個條件，檢查能否在當天收盤辨認。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "45",
+    "title": "日本蠟燭圖技術",
+    "author": "Steve Nison",
+    "guide": "第 3 章讀 K 線繪製，第 4 章研究反轉形態。固定一根長下影線，換掉前一段趨勢再解釋。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "46",
+    "title": "日本蠟燭圖技術新解",
+    "author": "Steve Nison",
+    "guide": "對照一般 K 線與濾除部分價格波動的畫法。圖形變乾淨時，哪些時間資訊也被移除了？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "48",
+    "title": "漫步華爾街",
+    "author": "Burton Malkiel",
+    "guide": "第 5 至 7 章並讀技術與基本面分析，再讀第 10 章行為財務學。將任一選股規則與低成本指數對照。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "50",
+    "title": "社畜的財務自由計畫②",
+    "author": "游牧民",
+    "guide": "比較單一策略與多元資產組合。遇到同一次市場急跌，哪些資產其實承擔相同風險？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "51",
+    "title": "社畜的財務自由計畫",
+    "author": "游牧民",
+    "guide": "將上班前能取得的資訊列出，再排除開盤後才公布的消息，重新評估短線交易案例。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "52",
+    "title": "程式交易快穩準",
+    "author": "蔡嘉民",
+    "guide": "將交易邏輯拆成訊號、下單、成交三個時間。使用當根收盤價計算訊號時，最早何時才能下單？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "53",
+    "title": "程式交易理論與實踐",
+    "author": "蔡嘉民",
+    "guide": "把資料分成開發與檢驗兩段。事先寫下調參次數，觀察測試期績效和開發期的落差。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "54",
+    "title": "窮查理的普通常識",
+    "author": "Charlie Munger",
+    "guide": "反過來問一家公司可能因何失去優勢，為每個反面假設找一個可追蹤的財務指標。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "56",
+    "title": "經濟學的世界",
+    "author": "高希均、林祖嘉",
+    "guide": "比較供給減少和需求增加造成的漲價，觀察成交數量是否能幫忙區分原因。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "57",
+    "title": "經濟學的思考方式",
+    "author": "Thomas Sowell",
+    "guide": "比較價格管制與真實短缺的影響，找出會改變生產者和消費者選擇的誘因。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "58",
+    "title": "經濟學．視覺資訊全解讀",
+    "author": "",
+    "guide": "把名目成長、實質成長與物價改畫成同基期指數，比較同一張圖可能帶來的三種判讀。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "59",
+    "title": "經濟指標告訴你沒告訴你的事",
+    "author": "愛榭克",
+    "guide": "標記指標公布日和所屬月份。只使用首次公布值，避免把事後修訂值帶回過去。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "60",
+    "title": "經濟趨勢的關鍵指標",
+    "author": "Simon Constable 等",
+    "guide": "為一個另類指標找出資料頻率、發布落差與可替代解釋，對照官方經濟統計。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "62",
+    "title": "美股投資學",
+    "author": "財女 Jenny",
+    "guide": "把成長與收益目標拆成兩個投資組合。以同一幣別計入股息、價格及匯率變動後比較。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "64",
+    "title": "聰明投資：如何利用經濟枯榮循環獲利",
+    "author": "George Dagnino",
+    "guide": "在轉折點遮住後續資料，僅用當時已公布數字判斷景氣階段，再與事後分類對照。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "65",
+    "title": "聰明投資者的必讀書單",
+    "author": "田英洙",
+    "guide": "為價值選股與指數化投資各列出一項最有力的反對意見，回到原著確認各自的比較基準。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "66",
+    "title": "股市提款機",
+    "author": "陳信宏",
+    "guide": "挑出一個短線型態，逐筆扣除點差、交易稅與手續費，再檢查損益兩平條件。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "67",
+    "title": "股票作手回憶錄",
+    "author": "Edwin Lefèvre",
+    "guide": "對讀第 4、5 章的虧損和多頭市場故事。區分對大方向的看法與具體持倉決策。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "68",
+    "title": "股票買賣常識",
+    "author": "",
+    "guide": "以一張假設委託單比較整股與零股的股數、成交價、最低費用及交易時段。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "69",
+    "title": "致富心態",
+    "author": "Morgan Housel",
+    "guide": "分開描述運氣與風險。選一家事後成功的公司，再找一家當時看起來相似、後來退出市場的對照組。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "70",
+    "title": "艾略特波浪理論",
+    "author": "",
+    "guide": "對照基本波形、延伸浪與調整波形。請兩人獨立標浪，先記錄分歧，再揭曉後續走勢。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "72",
+    "title": "裸K線交易法",
+    "author": "",
+    "guide": "第 2 章讀 K 線四要素，第 3 章讀交易系統。把「看似強勢」改寫成能被他人重複判讀的數字。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "73",
+    "title": "變化中的世界秩序",
+    "author": "Ray Dalio",
+    "guide": "第 3、4 章串起貨幣、信貸與債務。區分多年制度變化與單日匯率波動所需的不同證據。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "74",
+    "title": "證券分析",
+    "author": "Benjamin Graham、David Dodd",
+    "guide": "比較債權人與股東看同一份資產負債表的角度。利息保障程度下降時，兩方的風險如何改變？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "76",
+    "title": "財報就像一本故事書",
+    "author": "劉順仁",
+    "guide": "從第 2 章的報表判讀出發，把營收、應收帳款及營業現金流串起來，解釋獲利與現金的落差。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "80",
+    "title": "走進我的交易室",
+    "author": "Alexander Elder",
+    "guide": "分別記錄方法、心理與資金管理。為同一筆模擬交易寫出三種可能的失敗原因。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "81",
+    "title": "超級績效：金融怪傑交易之道",
+    "author": "Mark Minervini",
+    "guide": "把成長條件、相對強度和整理區間分開記錄。價格突破但財報轉弱時，哪個前提已經消失？",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "82",
+    "title": "選擇權交易策略",
+    "author": "梁亦鴻",
+    "guide": "先畫到期損益，再調整履約價與權利金。比較看對方向和跨過損益兩平點所需的不同漲幅。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "83",
+    "title": "金融怪傑",
+    "author": "Jack Schwager",
+    "guide": "第一部的期貨、外匯訪談可與股票交易者對讀。將每位受訪者的市場假設和部位限制分開。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "84",
+    "title": "金錢心理學",
+    "author": "Dan Ariely、Jeff Kreisler",
+    "guide": "把同一筆損失分別呈現為金額和比例，觀察心理帳戶如何改變你對風險的感受。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "85",
+    "title": "錯誤的行為、助推、贏家的詛咒",
+    "author": "Richard Thaler 等",
+    "guide": "從心理帳戶與自我控制切入。若取消持倉成本顯示，對一項資產的估值會改變嗎？",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "86",
+    "title": "零基礎也不怕，史丹佛給你最好懂的經濟學：總體經濟篇",
+    "author": "Timothy Taylor",
+    "guide": "把名目利率拆成實質利率與預期通膨，說明兩者變動時債券面臨的不同壓力。",
+    "format": "EPUB",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "87",
+    "title": "10倍數操盤法",
+    "author": "陳霖",
+    "guide": "先確認績效案例的起點、時間和資金基數，將極端成功個案放回完整分布。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "88",
+    "title": "45度線獲利秘訣",
+    "author": "陳霖",
+    "guide": "改變同一張圖的長寬比例，觀察線條角度如何改變，再用每期百分比衡量斜率。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "89",
+    "title": "K線實戰秘笈",
+    "author": "陳霖",
+    "guide": "與尼森的形態定義對照。要求兩種判讀都使用同一批資料與同一個出場規則。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "90",
+    "title": "期權賺很大",
+    "author": "陳霖",
+    "guide": "把期貨與選擇權放在同一條價格軸，對照線性部位及權利金構成的非線性損益。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "91",
+    "title": "股市三寶",
+    "author": "陳霖",
+    "guide": "選出兩個同時出現的訊號，追問它們是否都只來自同一串收盤價。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "92",
+    "title": "股期權SOP",
+    "author": "陳霖",
+    "guide": "先列現股、期貨與選擇權的契約單位，再把三者換成一致的曝險尺度。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "93",
+    "title": "自主投資之鑰",
+    "author": "陳霖",
+    "guide": "為一筆判斷寫下採用理由與可能推翻它的證據，將事後心得對照事前假設。",
+    "format": "PDF",
+    "category": "交易、投資、經濟",
+    "lesson": false
+  },
+  {
+    "id": "219",
+    "title": "Code Complete 程式碼大全",
+    "author": "Steve McConnell",
+    "guide": "把訊號生成與模擬成交分成獨立函式。用無成交、缺值與極端價格測試邊界。",
+    "format": "PDF",
+    "category": "程式",
+    "lesson": false
+  },
+  {
+    "id": "220",
+    "title": "Expert Advisor Programming for MetaTrader 5",
+    "author": "Andrew R. Young",
+    "guide": "區分圖表更新、產生委託和收到成交回報三個事件，畫出重複下單可能發生的位置。",
+    "format": "PDF",
+    "category": "程式",
+    "lesson": false
+  },
+  {
+    "id": "221",
+    "title": "Introduction to MetaTrader 5 and Programming with MQL5",
+    "author": "",
+    "guide": "追蹤指標緩衝區的時間索引。比較尚未完成與已收盤的 K 棒，檢查訊號能否重現。",
+    "format": "PDF",
+    "category": "程式",
+    "lesson": false
+  },
+  {
+    "id": "222",
+    "title": "Python 從入門到精通",
+    "author": "齊偉",
+    "guide": "以一串收盤價練習切片和滾動平均，確認每個平均值只使用當時已知資料。",
+    "format": "EPUB",
+    "category": "程式",
+    "lesson": false
+  },
+  {
+    "id": "238",
+    "title": "刻意練習",
+    "author": "Anders Ericsson 等",
+    "guide": "一次練一個可觀察技能。例如十次回放只練判讀突破，並將判斷與事先定義的規則對照。",
+    "format": "EPUB",
+    "category": "學習",
+    "lesson": false
+  },
+  {
+    "id": "241",
+    "title": "快思慢想",
+    "author": "Daniel Kahneman",
+    "guide": "先問自己願意承受的損失，再交換獲利和虧損的表述。測試框架改變時偏好是否反轉。",
+    "format": "EPUB",
+    "category": "學習",
+    "lesson": false
+  },
+  {
+    "id": "243",
+    "title": "數據、謊言與真相",
+    "author": "Seth Stephens-Davidowitz",
+    "guide": "以搜尋熱度作為注意力代理變數，先檢查公布時間、樣本組成與回溯修訂。",
+    "format": "EPUB",
+    "category": "學習",
+    "lesson": false
+  },
+  {
+    "id": "249",
+    "title": "超級預測",
+    "author": "Philip Tetlock、Dan Gardner",
+    "guide": "第 1、2 章從可驗證預測出發。把「看好」改成有時限、可判定結果的機率事件。",
+    "format": "EPUB",
+    "category": "學習",
+    "lesson": false
+  },
+  {
+    "id": "251",
+    "title": "高勝算決策 2",
+    "author": "Annie Duke",
+    "guide": "先列出當下可行的替代方案，再用好壞兩種結局各評一次原來的選擇。",
+    "format": "EPUB",
+    "category": "學習",
+    "lesson": false
+  },
+  {
+    "id": "273",
+    "title": "Intermediate Microeconomics",
+    "author": "Hal R. Varian",
+    "guide": "用需求彈性解釋同樣的減產為何會帶來不同幅度的價格反應。",
+    "format": "PDF",
+    "category": "大學教科書",
+    "lesson": false
+  },
+  {
+    "id": "278",
+    "title": "商用統計學",
+    "author": "顏月珠",
+    "guide": "以小樣本估計勝率，再增加樣本數，觀察不確定區間如何改變。",
+    "format": "PDF",
+    "category": "研究所",
+    "lesson": false
+  },
+  {
+    "id": "279",
+    "title": "提綱挈領學統計",
+    "author": "",
+    "guide": "兩條價格序列都上漲時，水準值的相關性可能很高。改算報酬率後再比較。",
+    "format": "PDF",
+    "category": "研究所",
+    "lesson": false
+  },
+  {
+    "id": "281",
+    "title": "數理統計",
+    "author": "",
+    "guide": "把多次測試中最好的結果和一次預先指定的測試比較，討論多重比較問題。",
+    "format": "PDF",
+    "category": "研究所",
+    "lesson": false
+  },
+  {
+    "id": "289",
+    "title": "運籌帷幄學財管",
+    "author": "",
+    "guide": "把每一期現金流按相同基準折現，再改變利率，找出對遠期估值最敏感的項目。",
+    "format": "PDF",
+    "category": "研究所",
+    "lesson": false
+  },
+  {
+    "id": "291",
+    "title": "宏觀天地學總經",
+    "author": "",
+    "guide": "從貨幣政策一路追到利率、匯率和產出，標出政策效果可能延遲的環節。",
+    "format": "PDF",
+    "category": "研究所",
+    "lesson": false
+  },
+  {
+    "id": "292",
+    "title": "微觀人性學個經",
+    "author": "",
+    "guide": "把市場買賣量畫成階梯線，和理論供需曲線比較。短時間內可成交的數量受到什麼限制？",
+    "format": "PDF",
+    "category": "研究所",
+    "lesson": false
+  },
+  {
+    "id": "345",
+    "title": "一本書讀懂財報",
+    "author": "肖星",
+    "guide": "以資產負債表的存貨與應收款為起點，檢查損益表中的成長是否帶來現金。",
+    "format": "EPUB",
+    "category": "商業、創業",
+    "lesson": false
+  },
+  {
+    "id": "347",
+    "title": "公司的品格",
+    "author": "李華驎、鄭佳綾",
+    "guide": "把治理風險轉成具體查核項，包含關係人交易、管理層誘因和資本配置。",
+    "format": "EPUB",
+    "category": "商業、創業",
+    "lesson": false
+  },
+  {
+    "id": "365",
+    "title": "經營戰略全史",
+    "author": "三谷宏治",
+    "guide": "把企業競爭優勢轉成可觀測指標，區分產業景氣帶來的高毛利與長期定價權。",
+    "format": "EPUB",
+    "category": "商業、創業",
+    "lesson": false
+  },
+  {
+    "id": "373",
+    "title": "大數據分析 Excel Power BI 全方位應用",
+    "author": "謝邦昌等",
+    "guide": "製作依市場和月份分組的報酬表，確認匯率、缺值及日期對齊的處理一致。",
+    "format": "PDF",
+    "category": "統計、數學",
+    "lesson": false
+  },
+  {
+    "id": "374",
+    "title": "女士品茶",
+    "author": "David Salsburg",
+    "guide": "在看資料前先決定虛無假設，再考慮一次檢驗許多規則時，顯著結果會有多少偶然成分。",
+    "format": "EPUB",
+    "category": "統計、數學",
+    "lesson": false
+  },
+  {
+    "id": "400",
+    "title": "外匯新手必修學程",
+    "author": "LewisForex",
+    "guide": "Lesson 1 從跨幣別兌換開始。在同一組 EUR/USD 買賣價下即買即賣，觀察點差造成的差額。",
+    "format": "PDF",
+    "category": "專題教材",
+    "lesson": true
+  },
+  {
+    "id": "401",
+    "title": "維加斯通道安裝流程與布林突破範本",
+    "author": "K 大老師",
+    "guide": "對照平台範本的 12、144、169、576、676 期設定。改變 K 棒週期，觀察同樣期數涵蓋的實際時間。",
+    "format": "PDF",
+    "category": "專題教材",
+    "lesson": true
+  },
+  {
+    "id": "402",
+    "title": "美股長線與短線攻守雙策略",
+    "author": "黃凱鈞",
+    "guide": "一個核心部位與一個短線部位分開計算週轉成本，再檢查兩者是否同時承擔大盤下跌風險。",
+    "format": "PDF",
+    "category": "專題教材",
+    "lesson": true
+  },
+  {
+    "id": "403",
+    "title": "黃金小幫手指標安裝流程",
+    "author": "K 大老師",
+    "guide": "教材說明圖表範本載入流程。先確認商品報價、契約乘數與版本，另外檢驗交易假設。",
+    "format": "PDF",
+    "category": "專題教材",
+    "lesson": true
+  },
+  {
+    "id": "404",
+    "title": "Python 理財課程・程式練習",
+    "author": "FinLab",
+    "guide": "用試算資料重現日報酬和累計報酬的差別，先手算兩天，再與程式的複利結果比對。",
+    "format": "IPYNB",
+    "category": "專題教材",
+    "lesson": true
+  }
+]
