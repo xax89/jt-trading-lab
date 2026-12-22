@@ -502,3 +502,169 @@
   width: 19px;
   height: 19px;
 }
+
+.readingNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 0;
+  margin: 20px 0 28px;
+  border-block: 1px solid var(--border);
+  padding: 8px 0;
+}
+.readingNav button {
+  padding: 4px 16px;
+  color: var(--sub);
+  font-weight: 600;
+  font-size: 14px;
+}
+.readingNav button:first-child {
+  padding-left: 0;
+}
+.readingNav button + button {
+  border-left: 1px solid var(--border);
+}
+.readingNav button:hover,
+.contrastLink:hover {
+  color: var(--accent);
+}
+.chapter [tabindex='-1'] {
+  scroll-margin-top: 24px;
+  outline: none;
+}
+.studyStory h2,
+.comparison h2 {
+  font-size: clamp(20px, 2vw, 25px);
+  font-family: var(--serif);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  margin: 8px 0 12px;
+}
+.studyStory .prose + .prose {
+  margin-top: 12px;
+}
+.reasoning {
+  margin: 28px 0 0;
+}
+.reasoning h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  font-size: 19px;
+}
+.reasoning h2 small {
+  font-size: 13px;
+  font-weight: 450;
+}
+.reasoning ol {
+  list-style: none;
+  margin: 14px 0 22px;
+  padding: 0;
+}
+.reasoning li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--sub);
+  font-size: 17px;
+  line-height: 1.95;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.reasoning li + li {
+  padding-top: 14px;
+}
+.reasoning li > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  height: 30px;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 700;
+  background: var(--tint);
+  border-radius: 50%;
+  position: relative;
+}
+.reasoning li:not(:first-child):before,
+.reasoning li:not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  border-left: 1px solid var(--border);
+  z-index: -1;
+}
+.reasoning li:before {
+  top: 0;
+  height: 22px;
+}
+.reasoning li:after {
+  top: 25px;
+  bottom: 0;
+}
+.comparison {
+  border-top: 1px solid var(--border);
+  margin: 31px 0 16px;
+  padding-top: 24px;
+}
+.comparison .prose {
+  color: var(--sub);
+  font-size: 16px;
+}
+.contrastLink {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 14px;
+  padding: 14px 17px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.contrastLink .bookArt {
+  flex-shrink: 0;
+  width: 39px;
+}
+.contrastLink > div:not(.bookArt) {
+  min-width: 0;
+  flex: 1;
+}
+.contrastLink small {
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .readingNav {
+    justify-content: space-between;
+  }
+  .readingNav button {
+    font-size: 13px;
+    padding: 4px 9px;
+    flex: auto;
+  }
+  .readingNav button:last-child {
+    padding-right: 0;
+  }
+  .reasoning li {
+    gap: 10px;
+    font-size: 16px;
+  }
+  .reasoning li > span {
+    flex-basis: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .reasoning li:not(:first-child):before,
+  .reasoning li:not(:last-child):after {
+    left: 12px;
+  }
+}
+
+.compareAuthor {
+  color: var(--muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}

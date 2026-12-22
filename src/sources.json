@@ -158,5 +158,25 @@
   "corn": [
     "美國農業部 · 玉米及飼料穀物",
     "https://www.ers.usda.gov/topics/crops/corn-and-other-feed-grains"
+  ],
+  "fannie": [
+    "美國證管會 · 芬尼梅的會計處理與調查結果",
+    "https://www.sec.gov/newsroom/press-releases/2006-80-sec-ofheo-announce-resolution-investigation-special-examination-fannie-mae"
+  ],
+  "lithography": [
+    "ASML · EUV 微影技術與客戶共同投資計畫",
+    "https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab"
+  ],
+  "diversify": [
+    "Investor.gov · 分散投資",
+    "https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification"
+  ],
+  "compound": [
+    "Investor.gov · 複利",
+    "https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest"
+  ],
+  "options": [
+    "FINRA · 選擇權契約、定價與買賣雙方的責任",
+    "https://www.finra.org/investors/investing/investment-products/options"
   ]
 }

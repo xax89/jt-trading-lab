@@ -164,3 +164,58 @@ test('debt crisis comparison spans 48 cases in two groups', () => {
   assert.equal(crises.filter((c) => c.kind === '通膨型').length, 27)
   for (const c of crises) assert.ok(c.country && +c.start < +c.end)
 })
+
+test('every chapter has its own case, guiding question and three complete reasoning steps', () => {
+  const focuses = new Set(),
+    stories = new Set(),
+    sequences = new Set()
+  for (const { slug, study, question } of units) {
+    assert.match(study.focus, /？$/, slug)
+    assert.notEqual(study.focus, question, slug)
+    assert.ok(study.paragraphs.length > 0 && study.paragraphs.every((t) => t.trim()), slug)
+    assert.equal(study.steps.length, 3, slug)
+    assert.equal(new Set(study.steps).size, 3, slug)
+    assert.ok(
+      study.steps.every((t) => t.trim() && !/[|~]/.test(t)),
+      slug,
+    )
+    focuses.add(study.focus)
+    stories.add(study.paragraphs.join(''))
+    sequences.add(study.steps.join(''))
+  }
+  assert.equal(focuses.size, units.length)
+  assert.equal(stories.size, units.length)
+  assert.equal(sequences.size, units.length)
+  const story = (slug) => units.find((u) => u.slug === 'chapter/' + slug).study.paragraphs.join(' ')
+  assert.match(story('48/4'), /theglobe.*房貸/)
+  assert.match(story('74/13'), /供水/)
+  assert.match(story('76/13'), /ASML/)
+  assert.match(story('39/11'), /授權權利金/)
+  assert.ok(terms.some(([zh, en]) => zh === '授權權利金' && en === 'Royalty'))
+  assert.ok(terms.some(([zh, en]) => zh === '權利金' && en === 'Premium'))
+})
+test('worked examples agree with independently recomputed outcomes', () => {
+  function check(key, x, precision = 0) {
+    const u = units.find((v) => v.slug === 'chapter/' + key)
+    const printed = x.toLocaleString('en-US', {
+      minimumFractionDigits: precision,
+      maximumFractionDigits: precision,
+    })
+    assert.ok(u.study.steps.join(' ').includes(printed), key + ' ' + printed)
+  }
+  check('48/3', (20 * (500 + 500)) / (100 + 5000 / 100), 2)
+  check('48/5', 4 / (0.09 - 0.03), 2)
+  check('74/18', 75 / 1.1 ** 3, 2)
+  check('74/50', (0.6 * 80 + 0.4 * 30) / 1.1 ** 4, 2)
+  check('37/19', 100 * 1.2 * 0.85)
+  check('38/1', 100 * (1.5 * 0.5) ** 5, 2)
+  check('38/18', 100 * 1.2 * (1 - (2 * 10) / 110), 2)
+  check('39/10', (12 * (1.03 ** 20 - 1)) / 0.03, 1)
+  check('54/20', 100 * 1.1 ** 20)
+  check('69/4', 1.08 ** 40, 2)
+  check('67/20', (2 * 50 + 8 * 40) / 10)
+  check('83/2', 1.26 * 151 - 1.25 * 150, 2)
+  check('15/10', 9000 - 10000 * 0.94 * 0.8)
+  check('10/20', 0.78 * 60 - 0.18 * 200, 1)
+  check('76/14', 110 * (0.48 - 0.46), 1)
+})

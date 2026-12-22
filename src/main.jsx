@@ -131,6 +131,9 @@ const narrow = (list, query) =>
         v.body,
         v.type,
         v.detail,
+        v.study?.focus,
+        v.study?.paragraphs?.join(' '),
+        v.study?.steps?.join(' '),
         v.landmark,
         v.question,
         v.answer,
@@ -267,12 +270,12 @@ const re = new RegExp(
     ')',
   'g',
 )
-function Text({ value }) {
+function Text({ value, brief = false }) {
   const { open } = useApp(),
     seen = new Set()
   return value.split(re).map((s, i) => {
     const d = words.get(s)
-    if (!d || seen.has(s) || seen.size >= 3) return s
+    if (!d || seen.has(s) || seen.size >= (brief ? 1 : 3) || (brief && s.length < 3)) return s
     seen.add(s)
     return (
       <a
@@ -692,7 +695,7 @@ function Directory({ b, selected }) {
                       </span>
                       <span>
                         <strong>{c.title}</strong>
-                        {!selected && <small>{unitsMode ? c.question : '原書 ' + c.ref}</small>}
+                        {!selected && <small>{unitsMode ? c.study.focus : '原書 ' + c.ref}</small>}
                       </span>
                       {saved && <Bookmark className="mint" aria-label="已收藏" fill="currentColor" />}
                       {read ? <CheckCircle2 className="mint" aria-label="已完成" /> : <ChevronRight />}
@@ -753,6 +756,85 @@ function CrisisIndex() {
     </section>
   )
 }
+function Study({ study }) {
+  function see(target) {
+    const el = document.getElementById(target)
+    el?.focus({ preventScroll: true })
+    el?.scrollIntoView({ block: 'start' })
+  }
+  return (
+    <>
+      <div className="readingNav" role="group" aria-label="章內導覽">
+        {[
+          ['story', '書中案例'],
+          ['steps', '逐步推導'],
+          ['exercise', '自測'],
+          ['comparison', '對讀'],
+        ].map(([k, t]) => (
+          <button key={k} onClick={() => see(k)}>
+            {t}
+          </button>
+        ))}
+      </div>
+      <section className="studyStory" id="story" tabIndex={-1}>
+        <div className="eyebrow">書中案例與觀念</div>
+        <h2>{study.focus}</h2>
+        {study.paragraphs.map((v, i) => (
+          <div key={i} className="prose">
+            <Text value={v} />
+          </div>
+        ))}
+      </section>
+      <section className="reasoning" id="steps" tabIndex={-1}>
+        <h2>
+          逐步推導{' '}
+          <small>
+            {study.steps.some((t) => /\d/.test(t)) ? '本站延伸 · 試算採假設數字' : '本站延伸分析'}
+          </small>
+        </h2>
+        <ol>
+          {study.steps.map((v, i) => (
+            <li key={i}>
+              <span aria-hidden="true">{pad(i + 1)}</span>
+              <div>
+                <Text value={v} brief />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  )
+}
+function Comparison({ related }) {
+  const other = pages.get(related.to),
+    b = book(other.id)
+  return (
+    <section className="comparison" id="comparison" tabIndex={-1}>
+      <div className="eyebrow">
+        <BookOpen />
+        跨書對讀
+      </div>
+      <h2>{related.prompt}</h2>
+      <small className="compareAuthor">
+        {b.author} · 《{b.title}》
+      </small>
+      <div className="prose">
+        <Text value={other.en ? other.body.slice(other.en.length).trim() : other.body} />
+      </div>
+      <Go to={other.slug} cls="contrastLink">
+        <Cover b={classic(other.id)} />
+        <div>
+          <small>
+            {b.title} · {other.ref}
+          </small>
+          <strong>{other.title}</strong>
+        </div>
+        <ChevronRight />
+      </Go>
+    </section>
+  )
+}
 function Chapter({ p }) {
   const b = classic(p.id),
     i = p.no - 1,
@@ -791,6 +873,7 @@ function Chapter({ p }) {
         <div className="prose">
           <Text value={p.en ? p.body.slice(p.en.length).trim() : p.body} />
         </div>
+        <Study study={p.study} />
         <section className="lens">
           <h2>讀深一層</h2>
           <div className="prose">
@@ -805,7 +888,7 @@ function Chapter({ p }) {
           <Text value={p.landmark} />
         </section>
         {p.slug === 'chapter/15/12' && <CrisisIndex />}
-        <aside className="exercise">
+        <aside id="exercise" tabIndex={-1} className="exercise">
           <div className="eyebrow">
             <Lightbulb />
             情境自測　·　本站設計
@@ -876,12 +959,10 @@ function Chapter({ p }) {
             <ChevronRight />
           </Go>
         )}
+        {related && <Comparison related={related} />}
         <Label>延伸閱讀</Label>
         <div className="panel list">
           <Row slug={p.guide} tip={'主題導讀 · ' + b.title} />
-          {related && (
-            <Row slug={related.to} tip={related.prompt + ' · ' + book(pages.get(related.to).id).title} />
-          )}
         </div>
         <Sources ids={[p.source || b.sources, practice && activity.source].filter(Boolean).join(' ')} />
         <small className="edition">
@@ -1059,13 +1140,31 @@ function People({ list }) {
     </div>
   )
 }
+// Match the same longest terms that the reader links, including 授權權利金 vs 權利金.
+const relatedByWord = new Map()
+for (const v of [...units, ...readings, ...basics, ...markets, ...psyche]) {
+  const content = [
+    v.title,
+    v.body,
+    v.example,
+    v.detail,
+    v.landmark,
+    v.answer,
+    v.question,
+    v.study?.focus,
+    v.study?.paragraphs,
+    v.study?.steps,
+  ]
+    .flat()
+    .join(' ')
+  for (const term of new Set(content.match(re) || [])) {
+    if (!relatedByWord.has(term)) relatedByWord.set(term, [])
+    relatedByWord.get(term).push(v)
+  }
+}
 function Definition({ p }) {
   const { photo } = p
-  const matches = [...units, ...readings, ...basics, ...markets, ...psyche].filter((v) =>
-    [v.title, v.body, v.example, v.detail, v.landmark, v.answer]
-      .join(' ')
-      .includes(p.item ? p.title.split('・').at(-1) : p.title),
-  )
+  const matches = relatedByWord.get(p.item ? p.title.split('・').at(-1) : p.title) || []
   return (
     <>
       <div className="definition">
@@ -1487,7 +1586,7 @@ function Finder() {
   return (
     <>
       <h2>搜尋研究室</h2>
-      <Field q={q} set={set} placeholder="書名、人物、詞條、實驗…" focus />
+      <Field q={q} set={set} placeholder="書名、章節、案例、詞條…" focus />
       <small>{q.trim() ? matches.length + ' 筆結果' : '最近瀏覽與推薦'}</small>
       <div className="list">
         {matches.map((p, i) => (
