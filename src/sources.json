@@ -130,5 +130,33 @@
   "fund": [
     "Investor.gov · 指數基金",
     "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-26"
+  ],
+  "debtDE": [
+    "德國聯邦銀行 · 從歷史閱讀通膨",
+    "https://www.bundesbank.de/en/tasks/topics/inflation-lessons-learnt-from-history-666006"
+  ],
+  "debtUS": [
+    "聯準會歷史 · 1931–1933 年銀行恐慌",
+    "https://www.federalreservehistory.org/essays/banking-panics-1931-33"
+  ],
+  "housing": [
+    "聯準會歷史 · 金融危機與大衰退",
+    "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath"
+  ],
+  "accounting": [
+    "美國證管會 · 財務報表入門",
+    "https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide"
+  ],
+  "stock": [
+    "Investor.gov · 股票的權利與風險",
+    "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+  ],
+  "tin": [
+    "美國地質調查局 · 錫的用途與統計",
+    "https://www.usgs.gov/centers/national-minerals-information-center/tin-statistics-and-information"
+  ],
+  "corn": [
+    "美國農業部 · 玉米及飼料穀物",
+    "https://www.ers.usda.gov/topics/crops/corn-and-other-feed-grains"
   ]
 }

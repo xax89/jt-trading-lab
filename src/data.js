@@ -1,3 +1,4 @@
+import { unitsFor } from './chapters'
 import books from './books.json'
 import commentary from './answers.txt?raw'
 import prefaces from './prefaces.txt?raw'
@@ -138,8 +139,10 @@ export const classics = catalog.map(([id, en, kind, desc, market, sources]) => (
   market,
   sources,
   preface: intros.find((r) => r[0] === String(id)).slice(1),
-  chapters: readings.filter((c) => c.id === String(id)),
+  chapters: unitsFor(id),
+  guides: readings.filter((c) => c.id === String(id)),
 }))
+export const units = classics.flatMap((b) => b.chapters)
 export const classic = (id) => classics.find((b) => b.id === String(id))
 export const markets = split(topics).map(
   ([id, title, en, kind, body, trade, cost, risk, prompt, labs, items, sources]) => ({

@@ -46,6 +46,7 @@ import {
   classics,
   classic,
   readings,
+  units,
   markets,
   basics,
   psyche,
@@ -58,7 +59,10 @@ import {
 import { labs, lab } from './lab'
 import { Cover, Waves, Preview } from './Art'
 import Sim, { Quiz } from './Sim'
+import { crises } from './chapters'
+import { connections } from './parallel'
 import './style.css'
+import './reader.css'
 const nav = [
   ['home', '知識首頁', LayoutDashboard],
   ['markets', '全球市場', Globe2],
@@ -101,6 +105,7 @@ for (let b of books)
     classic(b.id) ? 'classics' : 'library',
     b.lesson ? '教材' : classic(b.id) ? '精讀' : '書籍',
   )
+add(units, 'classics', '章節')
 add(readings, 'classics', '導讀')
 add(markets, 'markets', '市場')
 add(basics, 'basics', '基礎')
@@ -125,7 +130,13 @@ const narrow = (list, query) =>
         v.desc,
         v.body,
         v.type,
-        v.slug?.startsWith('read/') && book(v.id)?.title,
+        v.detail,
+        v.landmark,
+        v.question,
+        v.answer,
+        v.part,
+        v.ref && book(v.id)?.title,
+        v.ref && book(v.id)?.author,
       ].join(' '),
     ).includes(polish(query.trim())),
   )
@@ -303,6 +314,7 @@ function Heading({ title, desc, tag, actions }) {
 function Row({ slug, tip, number, standalone = false }) {
   const p = pages.get(slug),
     { state } = useApp()
+  if (!tip && p.no) tip = book(p.id).title + ' · ' + p.ref
   return (
     <Go to={slug} cls={'entry ' + (standalone ? 'panel' : '')}>
       {state.done.includes(slug) ? (
@@ -351,7 +363,7 @@ function Shelf({ items = classics }) {
               {b.chapters.some((c) => state.done.includes(c.slug))
                 ? b.chapters.filter((c) => state.done.includes(c.slug)).length + '/'
                 : ''}
-              4 篇
+              {b.chapters.length} 篇
             </small>
           </Go>
           <Save id={'book/' + b.id} />
@@ -364,7 +376,7 @@ function Hero() {
   const [idx, select] = useState(0),
     { state } = useApp(),
     b = classics[idx],
-    next = b.chapters.find((c) => !state.done.includes(c.slug))
+    next = nextUnit(b, state)
   return (
     <section className="hero">
       <Waves />
@@ -386,7 +398,7 @@ function Hero() {
           </Go>
           <Go to={'book/' + b.id} cls="btn">
             <Layers />
-            導讀目錄
+            全書目錄
           </Go>
         </div>
       </div>
@@ -407,7 +419,7 @@ function Hero() {
 }
 function Home() {
   const { state } = useApp(),
-    recent = state.recent.find((s) => s.startsWith('read/'))
+    recent = state.recent.find((s) => s.startsWith('read/') || s.startsWith('chapter/'))
   return (
     <>
       <Hero />
@@ -468,7 +480,11 @@ function Classics() {
       <Heading
         title="經典精讀"
         tag="READING ROOM"
-        desc="12 本經典，48 篇原創導讀。從一本書開始，或把兩位作者的觀點放在一起讀。"
+        desc={
+          '12 本經典，' +
+          units.length +
+          ' 篇逐章筆記，另有 48 篇主題導讀。可依原書順序閱讀，也能從問題展開對讀。'
+        }
       />
       <div className="actions">
         {index.slice(-3).map(([id, t, I]) => (
@@ -489,7 +505,7 @@ function Header({ p, tag, desc }) {
 function BookPage({ p }) {
   const { state } = useApp(),
     b = classic(p.id)
-  const next = b?.chapters.find((c) => !state.done.includes(c.slug))
+  const next = nextUnit(b, state)
   const related = markets.filter((m) => m.books.includes(p.id) || m.id === b?.market)
   const suggested = labs.filter((l) => l.book === p.id)
   const who = authors.filter((a) => String(a.item) === p.id)
@@ -516,27 +532,24 @@ function BookPage({ p }) {
       </div>
       {b && (
         <>
-          <Label>{b.preface[0]}</Label>
-          <div className="prose preface">
-            <Text value={b.preface[1]} />
-          </div>
-          <aside className="example">
-            <h3>
-              <Lightbulb />
-              帶著問題讀
-            </h3>
-            <Text value={b.preface[2]} />
-          </aside>
-          <Label
-            action={<small>{b.chapters.filter((c) => state.done.includes(c.slug)).length} / 4 篇完成</small>}
-          >
-            精讀目錄
-          </Label>
-          <div className="panel list">
-            {b.chapters.map((c, i) => (
-              <Row key={c.slug} number={i + 1} slug={c.slug} tip={'原書 ' + c.ref} />
-            ))}
-          </div>
+          <details className="intro notes">
+            <summary>
+              <BookOpenText />
+              全書導言 · {b.preface[0]}
+              <ChevronDown />
+            </summary>
+            <div className="prose preface">
+              <Text value={b.preface[1]} />
+            </div>
+            <aside className="example">
+              <h3>
+                <Lightbulb />
+                帶著問題讀
+              </h3>
+              <Text value={b.preface[2]} />
+            </aside>
+          </details>
+          <Directory b={b} />
           <p>{p.guide}</p>
           <small>章次依所讀版本，其他譯本編排可能不同。文中情境與試算為本站設計。</small>
         </>
@@ -592,12 +605,302 @@ function BookPage({ p }) {
     </div>
   )
 }
+function nextUnit(b, state) {
+  if (!b) return
+  const last = state.recent.find((s) => s.startsWith('chapter/' + b.id + '/'))
+  const j = b.chapters.findIndex((c) => c.slug === last)
+  const order = j > 0 ? [...b.chapters.slice(j), ...b.chapters.slice(0, j)] : b.chapters
+  return order.find((c) => !state.done.includes(c.slug))
+}
+function Directory({ b, selected }) {
+  const [mode, setMode] = useState('units'),
+    [q, search] = useState(''),
+    [unread, hide] = useState(false)
+  const { state } = useApp(),
+    unitsMode = mode === 'units',
+    list = unitsMode ? b.chapters : b.guides
+  const filtered = narrow(list, q).filter((c) => !unread || !state.done.includes(c.slug))
+  const groups = [...new Set(filtered.map((c) => c.part))]
+  const self = useRef(null)
+  useEffect(() => {
+    if (!selected || !self.current) return
+    const here = self.current.querySelector('[aria-current]')
+    if (here) self.current.scrollTop = Math.max(0, here.offsetTop - self.current.clientHeight / 3)
+  }, [selected])
+  return (
+    <div className={selected ? 'directory compact' : 'directory'}>
+      {!selected ? (
+        <div className="tabs">
+          {[
+            ['units', '逐章精讀', b.chapters.length],
+            ['guides', '主題導讀', b.guides.length],
+          ].map(([id, name, count]) => (
+            <button
+              type="button"
+              key={id}
+              aria-pressed={mode === id}
+              onClick={() => {
+                setMode(id)
+                search('')
+                hide(false)
+              }}
+            >
+              {name} <b>{count}</b>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <h3>
+          <BookOpen />
+          本書目錄
+        </h3>
+      )}
+      <div className="meter">
+        <Progress label={unitsMode ? '精讀進度' : '導讀進度'} items={list} />
+      </div>
+      <div className="row filters">
+        <Field q={q} set={search} placeholder="搜尋本書章節與內容" />
+        {!selected && (
+          <button
+            className={'chip ' + (unread ? 'active' : '')}
+            aria-pressed={unread}
+            onClick={() => hide(!unread)}
+          >
+            只看未讀
+          </button>
+        )}
+      </div>
+      <div className="tocScroller" ref={self}>
+        {groups.map((part) => (
+          <section key={part || 'general'}>
+            {part && <h3 className="groupTitle">{part}</h3>}
+            <div className="tocList">
+              {filtered
+                .filter((c) => c.part === part)
+                .map((c) => {
+                  const read = state.done.includes(c.slug),
+                    saved = state.saved.includes(c.slug)
+                  return (
+                    <Go
+                      key={c.slug}
+                      cls="chapterLink"
+                      aria-current={selected === c.slug ? 'page' : undefined}
+                      to={c.slug}
+                    >
+                      <span className="chapterRef">
+                        {unitsMode ? c.ref : '導讀 ' + pad(b.guides.indexOf(c) + 1)}
+                      </span>
+                      <span>
+                        <strong>{c.title}</strong>
+                        {!selected && <small>{unitsMode ? c.question : '原書 ' + c.ref}</small>}
+                      </span>
+                      {saved && <Bookmark className="mint" aria-label="已收藏" fill="currentColor" />}
+                      {read ? <CheckCircle2 className="mint" aria-label="已完成" /> : <ChevronRight />}
+                    </Go>
+                  )
+                })}
+            </div>
+          </section>
+        ))}
+        {!filtered.length && (
+          <div className="empty">
+            <p>{q ? '找不到相符的單元。' : '這一部分都已完成。'}</p>
+            <button
+              className="link"
+              onClick={() => {
+                search('')
+                hide(false)
+              }}
+            >
+              顯示全部
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+function CrisisIndex() {
+  const [q, change] = useState(''),
+    [cat, setCat] = useState('全部')
+  const list = crises.filter(
+    (c) =>
+      (cat === '全部' || cat === c.kind) &&
+      (!q.trim() || polish(c.country).includes(polish(q)) || (+q >= +c.start && +q <= +c.end)),
+  )
+  return (
+    <section className="crises panel">
+      <div className="row">
+        <h3>48 場危機索引</h3>
+        <small>{list.length} 筆</small>
+      </div>
+      <p>按原書第三部分的比較期間與分類排列。年份包含前後觀察期，和第二部分的專題起訖年略有差異。</p>
+      <Field q={q} set={change} placeholder="輸入國家或年份，例如 2008" />
+      <Filter choices={['通縮型', '通膨型']} active={cat} set={setCat} />
+      <div className="caseList">
+        {list.map((c) => (
+          <div key={c.order}>
+            <small>{pad(c.order)}</small>
+            <b>{c.country}</b>
+            <span>
+              {c.start}–{c.end}
+            </span>
+            <small>{c.kind}</small>
+          </div>
+        ))}
+        {!list.length && <p>這組條件沒有相符案例。</p>}
+      </div>
+    </section>
+  )
+}
+function Chapter({ p }) {
+  const b = classic(p.id),
+    i = p.no - 1,
+    prev = b.chapters[i - 1],
+    next = b.chapters[i + 1]
+  const { state, toggle } = useApp(),
+    isDone = state.done.includes(p.slug)
+  const activity = lab(p.lab)
+  const [reveal, show] = useState(false),
+    [practice, expand] = useState(false)
+  const jump = (e) => {
+    if (e.target.value) location.hash = e.target.value
+  }
+  const related = connections[p.slug]
+  return (
+    <div className="readerLayout">
+      <article className="article chapter">
+        <div className="row chapterTop">
+          <Go cls="bookChip" to={'book/' + p.id}>
+            <Cover b={b} />
+            <div>
+              <strong>{b.title}</strong>
+              <small>{b.author}</small>
+            </div>
+            <ChevronRight />
+          </Go>
+          <select className="jump" aria-label="跳至本書章節" value={p.slug} onChange={jump}>
+            {b.chapters.map((c) => (
+              <option value={c.slug} key={c.slug}>
+                {c.ref} · {c.title}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Header p={p} tag={p.part + '　／　' + p.ref} desc={p.en} />
+        <div className="prose">
+          <Text value={p.en ? p.body.slice(p.en.length).trim() : p.body} />
+        </div>
+        <section className="lens">
+          <h2>讀深一層</h2>
+          <div className="prose">
+            <Text value={p.detail} />
+          </div>
+        </section>
+        <section className="landmark">
+          <h2>
+            <BookOpenText />
+            回到原書
+          </h2>
+          <Text value={p.landmark} />
+        </section>
+        {p.slug === 'chapter/15/12' && <CrisisIndex />}
+        <aside className="exercise">
+          <div className="eyebrow">
+            <Lightbulb />
+            情境自測　·　本站設計
+          </div>
+          <h3>{p.question}</h3>
+          <button type="button" className="link" aria-expanded={reveal} onClick={() => show(!reveal)}>
+            {reveal ? '收起解析' : '看解析'}
+            <ChevronDown />
+          </button>
+          {reveal && (
+            <div className="solution">
+              <Text value={p.answer} />
+            </div>
+          )}
+        </aside>
+        <div className="inlineLab">
+          <button
+            type="button"
+            aria-expanded={practice}
+            className="labLink"
+            onClick={() => expand(!practice)}
+          >
+            <span className="tile">
+              <FlaskConical />
+            </span>
+            <div>
+              <small>延伸實驗 · {practice ? '收起' : '展開操作'}</small>
+              <strong>{activity.title}</strong>
+            </div>
+            <ChevronDown />
+          </button>
+          {practice && (
+            <>
+              <p>{activity.desc}</p>
+              <Sim model={activity} />
+              <See to={activity.slug}>獨立開啟實驗</See>
+            </>
+          )}
+        </div>
+        <Notes id={p.slug} />
+        <div className="readingActions">
+          {prev ? (
+            <Go cls="link" to={prev.slug}>
+              <ChevronLeft />
+              上一節
+            </Go>
+          ) : (
+            <Go to={'book/' + b.id} cls="link">
+              <ChevronLeft />
+              目錄
+            </Go>
+          )}
+          <Complete slug={p.slug} />
+          <Go
+            cls="btn primary"
+            to={next?.slug || 'book/' + b.id}
+            onClick={() => {
+              if (!isDone) toggle('done', p.slug)
+            }}
+          >
+            {next ? (isDone ? '下一節' : '完成並繼續') : isDone ? '回到目錄' : '完成並回目錄'} <ArrowRight />
+          </Go>
+        </div>
+        {next && (
+          <Go cls="nextUnit" to={next.slug}>
+            <small>接著讀　·　{next.ref}</small>
+            <strong>{next.title}</strong>
+            <ChevronRight />
+          </Go>
+        )}
+        <Label>延伸閱讀</Label>
+        <div className="panel list">
+          <Row slug={p.guide} tip={'主題導讀 · ' + b.title} />
+          {related && (
+            <Row slug={related.to} tip={related.prompt + ' · ' + book(pages.get(related.to).id).title} />
+          )}
+        </div>
+        <Sources ids={[p.source || b.sources, practice && activity.source].filter(Boolean).join(' ')} />
+        <small className="edition">
+          章節依《{b.title}》所讀版本編排。筆記、試算與提問由本站撰寫，歷史事例依書中時期解讀。
+        </small>
+      </article>
+      <aside className="readerSide panel">
+        <Directory b={b} selected={p.slug} />
+      </aside>
+    </div>
+  )
+}
+
 function Reading({ p }) {
   const { state, toggle } = useApp(),
     b = classic(p.id),
-    i = b.chapters.findIndex((c) => c.slug === p.slug),
+    i = b.guides.findIndex((c) => c.slug === p.slug),
     answer = [...p.title].reduce((a, c) => a + c.charCodeAt(0), 0) % 2
-  const next = b.chapters[i + 1]
+  const next = b.guides[i + 1]
   return (
     <div className="article">
       <Go cls="bookChip" to={'book/' + b.id}>
@@ -610,7 +913,7 @@ function Reading({ p }) {
         </div>
         <ChevronRight />
       </Go>
-      <Header p={p} tag={'精讀 ' + pad(i + 1) + ' / 04'} />
+      <Header p={p} tag={'主題導讀 ' + pad(i + 1) + ' / ' + pad(b.guides.length)} />
       <div className="prose">
         <Text value={p.body} />
       </div>
@@ -636,9 +939,17 @@ function Reading({ p }) {
         <Complete slug={p.slug} />
         <See to={next?.slug || 'book/' + b.id}>{next ? '下一篇 · ' + next.title : '回到全書目錄'}</See>
       </div>
+      <Label>搭配精讀</Label>
+      <div className="panel list">
+        {b.chapters
+          .filter((c) => c.guide === p.slug)
+          .map((c) => (
+            <Row slug={c.slug} key={c.slug} tip={c.ref} />
+          ))}
+      </div>
       <Label>本書導讀</Label>
       <div className="panel list">
-        {b.chapters.map((c, j) => (
+        {b.guides.map((c, j) => (
           <Row slug={c.slug} number={j + 1} key={c.slug} />
         ))}
       </div>
@@ -693,7 +1004,7 @@ function LibraryPage() {
       <Heading
         tag="LIBRARY"
         title="交易書庫"
-        desc="100 筆書目與 5 份教材，每筆都有一個閱讀提示。書架上的 12 本經典另附分章導讀。"
+        desc="100 筆書目與 5 份教材，每筆都有一個閱讀提示。書架上的 12 本經典另附逐章精讀筆記。"
       />
       <Field q={q} set={query} placeholder="搜尋書名、作者或閱讀提示" />
       <Filter choices={kinds} active={cat} set={pick} />
@@ -750,8 +1061,10 @@ function People({ list }) {
 }
 function Definition({ p }) {
   const { photo } = p
-  const matches = [...readings, ...basics, ...markets, ...psyche].filter((v) =>
-    (v.title + v.body + v.example).includes(p.item ? p.title.split('・').at(-1) : p.title),
+  const matches = [...units, ...readings, ...basics, ...markets, ...psyche].filter((v) =>
+    [v.title, v.body, v.example, v.detail, v.landmark, v.answer]
+      .join(' ')
+      .includes(p.item ? p.title.split('・').at(-1) : p.title),
   )
   return (
     <>
@@ -931,6 +1244,7 @@ function Lesson({ p }) {
     idx = group.findIndex((v) => v.slug === p.slug),
     next = group[idx + 1]
   const related = readings.filter((r) => r.lab === p.id)
+  const companion = units.filter((r) => r.lab === p.id)
   return (
     <div className="article">
       <Header p={p} tag={(p.kind || p.type) + '　/　' + pad(idx + 1)} desc={p.desc || p.en || p.topic} />
@@ -991,6 +1305,19 @@ function Lesson({ p }) {
         ))}
         {isLab && related.map((c) => <Row key={c.slug} slug={c.slug} tip={book(c.id).title} />)}
       </div>
+      {isLab && companion.length > 0 && (
+        <details className="notes">
+          <summary>
+            <BookOpen />
+            相關精讀 · {companion.length} 篇<ChevronDown />
+          </summary>
+          <div className="list">
+            {companion.map((c) => (
+              <Row key={c.slug} slug={c.slug} />
+            ))}
+          </div>
+        </details>
+      )}
       <Sources ids={p.sources || p.source} />
       <Notes id={p.slug} />
       <div className="row end">
@@ -1025,7 +1352,8 @@ function Personal({ name }) {
         <>
           <div className="grid two">
             {[
-              ['經典精讀', readings, 'classics'],
+              ['逐章精讀', units, 'classics'],
+              ['主題導讀', readings, 'classics'],
               ['交易基礎', basics, 'basics'],
               ['全球市場', markets, 'markets'],
               ['交易心理學', psyche, 'mind'],
@@ -1033,6 +1361,14 @@ function Personal({ name }) {
             ].map(([label, items, id]) => (
               <Go cls="panel meter" to={id} key={id}>
                 <Progress label={label} items={items} />
+              </Go>
+            ))}
+          </div>
+          <Label>各書精讀進度</Label>
+          <div className="grid two">
+            {classics.map((b) => (
+              <Go key={b.id} cls="panel meter" to={'book/' + b.id}>
+                <Progress label={b.title} items={b.chapters} />
               </Go>
             ))}
           </div>
@@ -1155,7 +1491,7 @@ function Finder() {
       <small>{q.trim() ? matches.length + ' 筆結果' : '最近瀏覽與推薦'}</small>
       <div className="list">
         {matches.map((p, i) => (
-          <Row key={i} slug={p.slug} tip={p.ref ? book(p.id).title : p.en || p.author} />
+          <Row key={i} slug={p.slug} tip={p.ref ? book(p.id).title + ' · ' + p.ref : p.en || p.author} />
         ))}
       </div>
     </>
@@ -1196,6 +1532,8 @@ function Body({ p }) {
       return <Classics />
     case 'book':
       return <BookPage p={p} />
+    case 'chapter':
+      return <Chapter p={p} />
     case 'read':
       return <Reading p={p} />
     case 'terms':
@@ -1343,7 +1681,7 @@ function App() {
         {links(extras)}
         <div className="navEnd">
           <Go to="progress" cls="meter">
-            <Progress items={readings} label="精讀進度" />
+            <Progress items={units} label="精讀進度" />
           </Go>
           <button
             className="navItem"
@@ -1414,7 +1752,9 @@ function App() {
               {p.ref ? book(p.id).title : section.title}
             </Go>
           )}
-          <Body p={p} key={p.slug} />
+          <div data-route={p.slug}>
+            <Body p={p} key={p.slug} />
+          </div>
           <footer>
             <div className="actions">
               <Go to="terms">雙語詞典</Go>
